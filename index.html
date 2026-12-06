@@ -1,148 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Up to $500 Exclusive Holiday Gift — Aéropostale</title>
-  <meta name="description" content="Complete 3–5 required deals to unlock your up to $500 Aéropostale holiday gift card.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jellycat Rewards</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Analytics 4 (G-BV47JTL2R9) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BV47JTL2R9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BV47JTL2R9');
+  </script>
+
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #ffffff;
-      color: #18181b;
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-soft: #fff9f2;
+      --surface-pill: #f6ede2;
+      --ink: #25201c;
+      --ink-soft: #665d54;
+      --ink-muted: #8c8176;
+      --line: #efe3d5;
+      --accent: #3b5b78; /* hravý Jellycat modro-břidlicový akcent */
+      --accent-dark: #2a4359;
+      --accent-soft: #e7eff6;
+      --shadow-card: 0 14px 32px rgba(59, 91, 120, 0.08);
+      --shadow-cta: 0 10px 22px rgba(59, 91, 120, 0.25);
+      --shadow-toast: 0 10px 26px rgba(37, 32, 28, 0.16);
     }
-    .cta-button {
-      background-color: #111318;
-      border: 2px solid #0055d4;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+    * {
+      box-sizing: border-box;
     }
-    .cta-button:hover {
-      background-color: #1e222b;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(244, 214, 186, 0.55), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(214, 230, 245, 0.55), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .top-bar a {
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .wrap {
+      padding: 16px 12px calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      padding: 20px 16px 20px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+    }
+
+    .logo-wrap img {
+      max-width: 190px;
+      width: 100%;
+      height: auto;
+      max-height: 78px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 0 auto 8px;
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 22px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .step:hover {
+      border-color: #dec9b2;
       transform: translateY(-1px);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 28px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .cta {
+      width: 100%;
+      height: 54px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .cta:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
+
+    .cta-note {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 9px;
+    }
+
+    .faq-title {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .faq {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-q {
+      padding: 13px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      transition: background-color 0.15s ease;
+    }
+
+    .faq-q:hover {
+      background: var(--surface-soft);
+    }
+
+    .arrow {
+      font-size: 16px;
+      line-height: 1;
+      color: var(--accent);
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-q.open .arrow {
+      transform: rotate(90deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      padding: 0 14px;
+      transition: max-height 0.25s ease, padding 0.25s ease;
+    }
+
+    .faq-a.open {
+      max-height: 180px;
+      padding: 10px 14px 13px;
+    }
+
+    .trustpilot {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .tp-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tp-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tp-stars {
+      color: #00b67a;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .tp-score {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tp-count {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .notification {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 396px;
+      margin: 0 auto;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 1.35;
+      box-shadow: var(--shadow-toast);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .notification.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .diamond {
+      color: #f4d6ba;
+      font-size: 12px;
+      flex: 0 0 auto;
     }
   </style>
 </head>
-<body class="min-h-dvh flex flex-col antialiased selection:bg-zinc-900 selection:text-white">
 
-  <!-- Top Announcement Bar -->
-  <div class="w-full bg-[#111111] text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium tracking-wide">
-    <span>⚡ Limited Amount Available — 7,893 Claimed · </span>
-    <a href="https://giftclick.org/?offer_id=4667&amp;aff_id=167172" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-zinc-300 transition">
-      Claim Yours &rarr;
-    </a>
+<body>
+  <div class="top-bar">
+    ⚡ Limited Amount Available — 7,893 Claimed ·
+    <a href="https://giftclick.org/?offer_id=4212&aff_id=167172" onclick="trackClaimClick('top_bar')">Claim Yours →</a>
   </div>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 w-full max-w-md mx-auto px-5 pt-8 pb-10 flex flex-col items-center">
+  <div class="wrap">
+    <div class="container">
+      <div class="logo-wrap">
+        <img src="https://www.theshoestation.co.uk/cdn/shop/collections/Jellycat.png?v=1772495544" alt="Jellycat">
+      </div>
 
-    <!-- Aéropostale Logo -->
-    <div class="w-64 sm:w-72 mb-7 flex justify-center">
-      <!-- Nahraďte src cestou k vašemu souboru loga (např. aeropostale-logo.png) -->
-      <img src="image_536ccb.png" alt="Aéropostale" class="w-full h-auto object-contain">
-    </div>
+      <div class="hero-center">
+        <div class="hero-badge">UP TO</div>
+        <h1 class="hero-title">$500 Exclusive<br>Member Discount</h1>
+      </div>
 
-    <!-- Hero Headline -->
-    <div class="text-center mb-7">
-      <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-zinc-500 mb-2">
-        UP TO
-      </p>
-      <h1 class="text-[28px] sm:text-[32px] font-black uppercase leading-[1.12] tracking-tight text-[#1c1b1a]">
-        $500 EXCLUSIVE<br>HOLIDAY GIFT
-      </h1>
-    </div>
-
-    <!-- How To Claim Section -->
-    <div class="w-full mb-7">
-      <p class="text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500 mb-3.5">
-        HOW TO CLAIM
-      </p>
-
-      <div class="bg-[#f6f7f8] rounded-3xl px-5 py-2 divide-y divide-zinc-200/80">
-        <!-- Step 1 -->
-        <div class="flex items-center gap-4 py-3.5">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-xs font-bold text-white">
-            1
-          </span>
-          <p class="text-[15px] font-medium text-zinc-800">
-            Click the Button Below
-          </p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Click "Claim Now"</div>
         </div>
-
-        <!-- Step 2 -->
-        <div class="flex items-center gap-4 py-3.5">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-xs font-bold text-white">
-            2
-          </span>
-          <p class="text-[15px] font-medium text-zinc-800">
-            Enter Your Basic Info
-          </p>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Enter your email and basic info</div>
         </div>
-
-        <!-- Step 3 -->
-        <div class="flex items-center gap-4 py-3.5">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-xs font-bold text-white">
-            3
-          </span>
-          <p class="text-[15px] font-medium text-zinc-800">
-            Complete Required Offers
-          </p>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Complete 3-5 sponsored deals</div>
         </div>
-
-        <!-- Step 4 -->
-        <div class="flex items-center gap-4 py-3.5">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-xs font-bold text-white">
-            4
-          </span>
-          <p class="text-[15px] font-medium text-zinc-800">
-            Claim up to $500 Holiday Gift Card
-          </p>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Enjoy your $500 reward!</div>
         </div>
       </div>
-    </div>
 
-    <!-- Primary CTA Button -->
-    <div class="w-full mb-10">
-      <a href="https://giftclick.org/?offer_id=4667&amp;aff_id=167172" target="_blank" rel="noopener noreferrer" class="cta-button block w-full rounded-full py-4 px-6 text-center text-sm sm:text-[15px] font-bold uppercase tracking-[0.2em] text-white transition duration-150">
-        CLAIM YOUR GIFT
-      </a>
-    </div>
+      <button type="button" class="cta" onclick="claimNow()">Claim Now</button>
+      <div class="cta-note">Completion of sponsored deals is required to claim your reward.</div>
 
-    <!-- FAQ / Qualification Text -->
-    <section class="text-center px-2 mb-8">
-      <h2 class="text-base sm:text-lg font-bold text-zinc-900 mb-3">
-        How do I qualify and claim my gift?
-      </h2>
-      <p class="text-[13px] sm:text-sm leading-relaxed text-zinc-600">
-        To qualify for your holiday gift card, you'll need to complete 3–5 required deals to unlock the full $500 discount. Be sure to finish each deal from start to completion. Once all required deals are successfully completed, you'll be eligible to claim your gift.
-      </p>
-    </section>
-
-    <!-- Trustpilot Social Proof -->
-    <section class="flex flex-col items-center text-center">
-      <p class="text-sm font-medium text-zinc-800 mb-2">
-        Excellent
-      </p>
-      <div class="flex items-center gap-2 mb-2">
-        <!-- 5 Green Stars -->
-        <div class="flex items-center gap-1 text-[#00b67a]" aria-label="5 out of 5 stars">
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      <div class="faq-title">Frequently Asked Questions</div>
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">How long do the deals take? <span class="arrow">›</span></div>
+          <div class="faq-a">Most deals take just a few minutes to complete. You can finish them at your own pace with no time limit once you've registered.</div>
         </div>
-        <span class="text-base font-bold text-zinc-900">4.8 / 5</span>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">What are deals? <span class="arrow">›</span></div>
+          <div class="faq-a">Deals are sponsored offers from partner brands like free trials, discount sign-ups, or sample requests. They're how the gift card is funded.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">How many deals do I have to do? <span class="arrow">›</span></div>
+          <div class="faq-a">We recommend completing 4 to 5 deals to qualify. The more deals you complete beyond that, the higher your gift card value climbs.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggle(this)">When will I receive my reward? <span class="arrow">›</span></div>
+          <div class="faq-a">Once your deals are verified, your Jellycat reward will be delivered to the email address you registered in 24-48 hours.</div>
+        </div>
       </div>
-      <p class="text-xs text-zinc-500">
-        Based on <strong class="font-bold text-zinc-800">12,000+ reviews</strong> on Trustpilot
-      </p>
-    </section>
 
-  </main>
+      <div class="trustpilot">
+        <div class="tp-label">Excellent</div>
+        <div class="tp-row">
+          <div class="tp-stars">★★★★★</div>
+          <div class="tp-score">4.8 / 5</div>
+        </div>
+        <div class="tp-count">Based on <strong>5,000+ reviews</strong> on Trustpilot</div>
+      </div>
+    </div>
+  </div>
 
+  <div class="notification" id="notif" aria-live="polite">
+    <span class="diamond">♦</span>
+    <span id="notif-text"><strong>Hannah P.</strong> just claimed their $300 reward</span>
+  </div>
+
+  <script>
+    const OFFER_URL = "https://giftclick.org/?offer_id=4212&aff_id=167172";
+
+    function trackClaimClick(source) {
+      if (typeof gtag === "function") {
+        gtag("event", "claim_now_click", {
+          offer_id: "4212",
+          aff_id: "167172",
+          brand: "Jellycat",
+          click_source: source || "main_cta"
+        });
+      }
+    }
+
+    function claimNow() {
+      trackClaimClick("main_cta");
+      window.location.href = OFFER_URL;
+    }
+
+    function toggle(el) {
+      el.classList.toggle("open");
+      el.nextElementSibling.classList.toggle("open");
+    }
+
+    const names = [
+      "Brittany C.", "Ashley M.", "Lauren T.", "Jessica R.", "Megan K.",
+      "Taylor S.", "Hannah P.", "Olivia W.", "Emily D.", "Madison H.",
+      "Sophia L.", "Chloe B.", "Avery N.", "Samantha J.", "Rachel G.",
+      "Kayla F.", "Natalie V.", "Amber C.", "Stephanie Z.", "Nicole Y."
+    ];
+    const amounts = [150, 200, 250, 300, 350, 400, 450, 500];
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showNotif() {
+      const notif = document.getElementById("notif");
+      const text = document.getElementById("notif-text");
+      const name = randomItem(names);
+      const amount = randomItem(amounts);
+      text.innerHTML = "<strong>" + name + "</strong> just claimed their $" + amount + " reward";
+      notif.classList.add("visible");
+      setTimeout(() => {
+        notif.classList.remove("visible");
+      }, 4000);
+    }
+
+    setTimeout(() => {
+      showNotif();
+      setInterval(showNotif, 12000);
+    }, 2000);
+  </script>
 </body>
 </html>
