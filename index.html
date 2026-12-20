@@ -2,14 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jellycat Rewards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hobby Lobby – Claim Your $500 Gift Card</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Google Analytics 4 (G-BV47JTL2R9) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BV47JTL2R9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -18,470 +13,588 @@
     gtag('config', 'G-BV47JTL2R9');
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #fdf8f3;
-      --surface: #ffffff;
-      --surface-soft: #fff9f2;
-      --surface-pill: #f6ede2;
-      --ink: #25201c;
-      --ink-soft: #665d54;
-      --ink-muted: #8c8176;
-      --line: #efe3d5;
-      --accent: #3b5b78; /* hravý Jellycat modro-břidlicový akcent */
-      --accent-dark: #2a4359;
-      --accent-soft: #e7eff6;
-      --shadow-card: 0 14px 32px rgba(59, 91, 120, 0.08);
-      --shadow-cta: 0 10px 22px rgba(59, 91, 120, 0.25);
-      --shadow-toast: 0 10px 26px rgba(37, 32, 28, 0.16);
+      --slate: #3F5D7D;
+      --slate-dark: #324A65;
+      --slate-light: #E8EFF5;
+      --bg-outer: #F7F2E9;
+      --card: #FFFFFF;
+      --inner-bg: #FCF9F4;
+      --border: #E8DFCE;
+      --text: #1A1A1A;
+      --muted: #6B7280;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 5%, rgba(244, 214, 186, 0.55), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(214, 230, 245, 0.55), transparent 45%),
-        var(--bg);
-      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text);
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    .top-bar {
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 600;
+    /* TOP BAR */
+    .topbar {
+      background-color: var(--slate);
+      color: #FFFFFF;
       text-align: center;
-      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 10px 12px;
       letter-spacing: 0.01em;
     }
 
-    .top-bar a {
-      color: #ffffff;
-      font-weight: 800;
+    .topbar a {
+      color: #FFFFFF;
+      font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
-    .wrap {
-      padding: 16px 12px calc(76px + env(safe-area-inset-bottom));
-    }
-
-    .container {
-      max-width: 420px;
+    /* MAIN CARD WRAPPER */
+    .page-pad {
+      padding: 14px 12px 28px;
+      max-width: 440px;
       margin: 0 auto;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 28px;
-      box-shadow: var(--shadow-card);
-      padding: 20px 16px 20px;
     }
 
-    .logo-wrap {
+    .main-card {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(232, 223, 206, 0.6);
+    }
+
+    /* LOGO BOX */
+    .logo-box {
+      background: var(--inner-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 10px 16px;
+      justify-content: center;
       margin-bottom: 18px;
     }
 
-    .logo-wrap img {
-      max-width: 190px;
-      width: 100%;
-      height: auto;
-      max-height: 78px;
+    .logo-box img {
+      height: 105px;
+      width: auto;
+      max-width: 100%;
       object-fit: contain;
-      border-radius: 12px;
-      display: block;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin: 0 auto 8px;
-    }
-
-    .hero-center {
+    /* HERO TEXT */
+    .hero-head {
       text-align: center;
+      margin-bottom: 18px;
     }
 
-    .hero-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 35px;
+    .pill {
+      display: inline-block;
+      background: var(--slate-light);
+      color: var(--slate);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-head h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 29px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.12;
+      color: #1A1A1A;
       letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0 0 22px;
+      margin-bottom: 8px;
     }
 
+    .hero-head p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      padding: 0 6px;
+    }
+
+    /* STEPS */
     .steps {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .step {
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 11px 13px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .step:hover {
-      border-color: #dec9b2;
-      transform: translateY(-1px);
+      gap: 12px;
+      background: var(--inner-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
     }
 
     .step-num {
       width: 28px;
       height: 28px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
+      min-width: 28px;
+      border-radius: 50%;
+      background: var(--slate);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: 0 0 28px;
     }
 
-    .step-text {
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .cta {
-      width: 100%;
-      height: 54px;
-      margin-top: 16px;
-      border: none;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-family: inherit;
+    .step-content {
       font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .step-content span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* CTA */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--slate);
+      color: #FFFFFF;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: var(--shadow-cta);
-      transition: transform 0.16s ease, background-color 0.16s ease;
+      padding: 17px 20px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(63, 93, 125, 0.25);
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .cta:hover {
-      background: var(--accent-dark);
-      transform: translateY(-1px);
-    }
-
-    .cta:active {
-      transform: translateY(0);
+    .cta-btn:active {
+      background: var(--slate-dark);
+      transform: scale(0.99);
     }
 
     .cta-note {
-      font-size: 11px;
-      line-height: 1.45;
-      color: var(--ink-muted);
       text-align: center;
-      margin-top: 9px;
+      font-size: 11px;
+      color: #8C8C8C;
+      margin: 10px 0 22px;
     }
 
-    .faq-title {
-      margin: 22px 0 10px;
-      font-size: 16px;
+    /* FAQ */
+    .section-heading {
+      font-size: 16.5px;
       font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.015em;
+      color: #1A1A1A;
+      margin-bottom: 10px;
     }
 
-    .faq {
-      border: 1px solid var(--line);
-      border-radius: 18px;
+    .faq-box {
+      background: var(--inner-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
-      background: var(--surface);
+      margin-bottom: 20px;
     }
 
-    .faq-item + .faq-item {
-      border-top: 1px solid var(--line);
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
     }
 
     .faq-q {
-      padding: 13px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 13px 16px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
       cursor: pointer;
-      user-select: none;
-      background: var(--surface);
-      transition: background-color 0.15s ease;
     }
 
-    .faq-q:hover {
-      background: var(--surface-soft);
-    }
-
-    .arrow {
-      font-size: 16px;
-      line-height: 1;
-      color: var(--accent);
+    .faq-arrow {
+      color: var(--slate);
+      font-size: 15px;
       font-weight: 700;
       transition: transform 0.2s ease;
     }
 
-    .faq-q.open .arrow {
+    .faq-item.open .faq-arrow {
       transform: rotate(90deg);
     }
 
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--ink-soft);
-      background: var(--surface-soft);
-      padding: 0 14px;
-      transition: max-height 0.25s ease, padding 0.25s ease;
+      display: none;
+      padding: 0 16px 13px;
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
-    .faq-a.open {
-      max-height: 180px;
-      padding: 10px 14px 13px;
+    .faq-item.open .faq-a {
+      display: block;
     }
 
-    .trustpilot {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 18px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
+    /* TRUSTPILOT BOX */
+    .trust-box {
+      background: var(--inner-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
       text-align: center;
+      margin-bottom: 22px;
     }
 
-    .tp-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .tp-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .tp-stars {
-      color: #00b67a;
+    .trust-label {
       font-size: 14px;
-      letter-spacing: 1px;
-    }
-
-    .tp-score {
-      font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      color: #1A1A1A;
+      margin-bottom: 6px;
     }
 
-    .tp-count {
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .notification {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      max-width: 396px;
-      margin: 0 auto;
-      z-index: 60;
+    .trust-stars-row {
       display: flex;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .stars {
+      color: #00B67A;
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    .score {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    .trust-sub {
+      font-size: 11.5px;
+      color: #777;
+    }
+
+    /* COMMENTS */
+    .fb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 3px;
+    }
+
+    .fb-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1A1A1A;
+    }
+
+    .fb-sort {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fb-count {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-bottom: 10px;
+    }
+
+    .comment {
+      display: flex;
+      align-items: flex-start;
       gap: 9px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 12px;
-      line-height: 1.35;
-      box-shadow: var(--shadow-toast);
-      opacity: 0;
-      transform: translateY(18px);
-      pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      margin-bottom: 9px;
     }
 
-    .notification.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .avatar {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
     }
 
-    .diamond {
-      color: #f4d6ba;
+    .avatar.official {
+      background: var(--slate);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bubble {
+      flex: 1;
+      background: var(--inner-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+
+    .bubble .name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    .bubble .text {
       font-size: 12px;
-      flex: 0 0 auto;
+      color: #374151;
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: #9CA3AF;
+    }
+
+    .meta .act {
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .meta .likes {
+      margin-left: auto;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #777777;
+      line-height: 1.45;
+      padding: 0 6px;
     }
   </style>
 </head>
-
 <body>
-  <div class="top-bar">
-    ⚡ Limited Amount Available — 7,893 Claimed ·
-    <a href="https://giftclick.org/?offer_id=4212&aff_id=167172" onclick="trackClaimClick('top_bar')">Claim Yours →</a>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    ⚡ Limited Amount Available — 7,893 Claimed · <a href="https://linkthem.net/?offer_id=5034&amp;aff_id=167172" target="_blank" rel="noopener" onclick="gtag('event','click',{event_category:'CTA',event_label:'hobby_lobby_topbar'})">Claim Yours →</a>
   </div>
 
-  <div class="wrap">
-    <div class="container">
-      <div class="logo-wrap">
-        <img src="https://www.theshoestation.co.uk/cdn/shop/collections/Jellycat.png?v=1772495544" alt="Jellycat">
+  <div class="page-pad">
+    <div class="main-card">
+
+      <!-- LOGO -->
+      <div class="logo-box">
+        <img src="https://1000logos.net/wp-content/uploads/2020/09/Hobby-Lobby.png" alt="Hobby Lobby">
       </div>
 
-      <div class="hero-center">
-        <div class="hero-badge">UP TO</div>
-        <h1 class="hero-title">$500 Exclusive<br>Member Discount</h1>
+      <!-- HERO -->
+      <div class="hero-head">
+        <div class="pill">UP TO</div>
+        <h1>$500 Hobby Lobby<br>Gift Card</h1>
+        <p>Take our quick survey about your shopping experience at Hobby Lobby and receive a $500 gift card as a thank you for your feedback.</p>
       </div>
 
+      <!-- STEPS -->
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
-          <div class="step-text">Click "Claim Now"</div>
+          <div class="step-content">
+            Take the Survey
+            <span>Answer a few quick questions about your shopping experience.</span>
+          </div>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <div class="step-text">Enter your email and basic info</div>
+          <div class="step-content">
+            Complete 4–6 Simple Deals
+            <span>Free trials, app downloads, and shopping surveys you choose.</span>
+          </div>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <div class="step-text">Complete 3-5 sponsored deals</div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Enjoy your $500 reward!</div>
-        </div>
-      </div>
-
-      <button type="button" class="cta" onclick="claimNow()">Claim Now</button>
-      <div class="cta-note">Completion of sponsored deals is required to claim your reward.</div>
-
-      <div class="faq-title">Frequently Asked Questions</div>
-      <div class="faq">
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggle(this)">How long do the deals take? <span class="arrow">›</span></div>
-          <div class="faq-a">Most deals take just a few minutes to complete. You can finish them at your own pace with no time limit once you've registered.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggle(this)">What are deals? <span class="arrow">›</span></div>
-          <div class="faq-a">Deals are sponsored offers from partner brands like free trials, discount sign-ups, or sample requests. They're how the gift card is funded.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggle(this)">How many deals do I have to do? <span class="arrow">›</span></div>
-          <div class="faq-a">We recommend completing 4 to 5 deals to qualify. The more deals you complete beyond that, the higher your gift card value climbs.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggle(this)">When will I receive my reward? <span class="arrow">›</span></div>
-          <div class="faq-a">Once your deals are verified, your Jellycat reward will be delivered to the email address you registered in 24-48 hours.</div>
+          <div class="step-content">
+            Get Rewarded
+            <span>Receive your $500 Hobby Lobby gift card via email.</span>
+          </div>
         </div>
       </div>
 
-      <div class="trustpilot">
-        <div class="tp-label">Excellent</div>
-        <div class="tp-row">
-          <div class="tp-stars">★★★★★</div>
-          <div class="tp-score">4.8 / 5</div>
+      <!-- CTA -->
+      <a class="cta-btn"
+         href="https://linkthem.net/?offer_id=5034&amp;aff_id=167172"
+         target="_blank"
+         rel="noopener"
+         onclick="gtag('event','click',{event_category:'CTA',event_label:'hobby_lobby_claim_now'})">
+        CLAIM NOW
+      </a>
+      <p class="cta-note">Completion of sponsored deals is required to claim your reward.</p>
+
+      <!-- FAQ -->
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <div class="faq-box">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>How long do the deals take?</span>
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Most people finish in about 10–15 minutes. Every deal lists its own requirements, and you can complete them at your own pace.</div>
         </div>
-        <div class="tp-count">Based on <strong>5,000+ reviews</strong> on Trustpilot</div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>What are deals?</span>
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Deals are free or low-cost offers from our sponsors — things like a free trial sign-up, a short survey, or an app download. Each one clearly lists its requirements up front.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>How many deals do I have to do?</span>
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">You’ll need to complete 4–6 recommended deals to qualify. The exact requirements are shown to you before you start.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>When will I receive my reward?</span>
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Rewards are usually confirmed within 24–48 hours after your final deal is verified, and are sent to the email address you registered with.</div>
+        </div>
       </div>
+
+      <!-- TRUSTPILOT -->
+      <div class="trust-box">
+        <div class="trust-label">Excellent</div>
+        <div class="trust-stars-row">
+          <span class="stars">★★★★★</span>
+          <span class="score">4.8 / 5</span>
+        </div>
+        <div class="trust-sub">Based on <strong>5,000+ reviews</strong> on Trustpilot</div>
+      </div>
+
+      <!-- COMMENTS -->
+      <div class="fb-head">
+        <span class="fb-title">COMMUNITY FEEDBACK</span>
+        <span class="fb-sort">Sort by Newest ▾</span>
+      </div>
+      <p class="fb-count">46 comments</p>
+
+      <div class="comment">
+        <div class="avatar official">HL</div>
+        <div class="bubble">
+          <p class="name">Hobby Lobby Survey Team</p>
+          <p class="text">Love hearing that, Derek! Watch your inbox — the reward email usually lands within 24–48 hours.</p>
+          <div class="meta"><span>Just now</span><span class="act">Like</span><span class="act">Reply</span><span class="likes">👍 4</span></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <img class="avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=96&amp;h=96&amp;fit=crop" alt="Hannah Morales">
+        <div class="bubble">
+          <p class="name">Hannah Morales</p>
+          <p class="text">Shared this in my group chat right away. With seasonal decor prices climbing, $500 goes such a long way 💪</p>
+          <div class="meta"><span>3 days ago</span><span class="act">Like</span><span class="act">Reply</span><span class="likes">👍 38</span></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&amp;h=96&amp;fit=crop" alt="Chloe Bennett">
+        <div class="bubble">
+          <p class="name">Chloe Bennett</p>
+          <p class="text">Knocked out a wreath bundle for $39 as one of my sponsor picks and put the rest of my Hobby Lobby haul on the card 😍</p>
+          <div class="meta"><span>4 days ago</span><span class="act">Like</span><span class="act">Reply</span><span class="likes">👍 67</span></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&amp;h=96&amp;fit=crop" alt="Rachel Foster">
+        <div class="bubble">
+          <p class="name">Rachel Foster</p>
+          <p class="text">Got the confirmation note right around my fifth deal. Super straightforward from start to finish.</p>
+          <div class="meta"><span>5 days ago</span><span class="act">Like</span><span class="act">Reply</span><span class="likes">👍 12</span></div>
+        </div>
+      </div>
+
+      <div class="comment">
+        <img class="avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=96&amp;h=96&amp;fit=crop" alt="Sofia Delgado">
+        <div class="bubble">
+          <p class="name">Sofia Delgado</p>
+          <p class="text">Easily the fastest survey flow I’ve tried. Half the office already asked for the link!</p>
+          <div class="meta"><span>1 week ago</span><span class="act">Like</span><span class="act">Reply</span><span class="likes">👍 15</span></div>
+        </div>
+      </div>
+
+      <p class="disclaimer">This reward offer is a promotion and is not affiliated with, sponsored, or endorsed by Hobby Lobby. Completion of the required steps is necessary to receive the reward.</p>
+
     </div>
   </div>
 
-  <div class="notification" id="notif" aria-live="polite">
-    <span class="diamond">♦</span>
-    <span id="notif-text"><strong>Hannah P.</strong> just claimed their $300 reward</span>
-  </div>
-
   <script>
-    const OFFER_URL = "https://giftclick.org/?offer_id=4212&aff_id=167172";
-
-    function trackClaimClick(source) {
-      if (typeof gtag === "function") {
-        gtag("event", "claim_now_click", {
-          offer_id: "4212",
-          aff_id: "167172",
-          brand: "Jellycat",
-          click_source: source || "main_cta"
-        });
-      }
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      if (!isOpen) item.classList.add('open');
     }
 
-    function claimNow() {
-      trackClaimClick("main_cta");
-      window.location.href = OFFER_URL;
-    }
-
-    function toggle(el) {
-      el.classList.toggle("open");
-      el.nextElementSibling.classList.toggle("open");
-    }
-
-    const names = [
-      "Brittany C.", "Ashley M.", "Lauren T.", "Jessica R.", "Megan K.",
-      "Taylor S.", "Hannah P.", "Olivia W.", "Emily D.", "Madison H.",
-      "Sophia L.", "Chloe B.", "Avery N.", "Samantha J.", "Rachel G.",
-      "Kayla F.", "Natalie V.", "Amber C.", "Stephanie Z.", "Nicole Y."
-    ];
-    const amounts = [150, 200, 250, 300, 350, 400, 450, 500];
-
-    function randomItem(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
-    function showNotif() {
-      const notif = document.getElementById("notif");
-      const text = document.getElementById("notif-text");
-      const name = randomItem(names);
-      const amount = randomItem(amounts);
-      text.innerHTML = "<strong>" + name + "</strong> just claimed their $" + amount + " reward";
-      notif.classList.add("visible");
-      setTimeout(() => {
-        notif.classList.remove("visible");
-      }, 4000);
-    }
-
-    setTimeout(() => {
-      showNotif();
-      setInterval(showNotif, 12000);
-    }, 2000);
+    let depths = { 25: false, 50: false, 75: false, 100: false };
+    window.addEventListener('scroll', () => {
+      const scrollable = document.body.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const pct = Math.round((window.scrollY / scrollable) * 100);
+      [25, 50, 75, 100].forEach(d => {
+        if (pct >= d && !depths[d]) {
+          depths[d] = true;
+          gtag('event', 'scroll_depth', { event_category: 'Engagement', event_label: d + '%' });
+        }
+      });
+    });
   </script>
 </body>
 </html>
